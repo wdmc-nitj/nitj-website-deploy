@@ -15,6 +15,7 @@ const Infrastructure = require("./models/Infrastructure");
 const PhdScholar = require("./models/PhdScholar");
 const AdjunctFaculty = require("./models/AdjunctFaculty");
 const SuperannuatedFaculty = require("./models/SuperannuatedFaculty");
+const ProfessorEmeritus = require("./models/ProfessorEmeritus");
 const Placement = require("./models/Placement");
 const Staff = require("./models/Staff");
 const DeptClub = require("./models/departmentClubs");
@@ -2031,6 +2032,101 @@ const AdminBroOptions = {
               }
               if (adminUser) {
                 SuperannuatedFaculty.update(
+                  { _id: request.record.params._id },
+                  { sourceOfInfo: adminUser.email },
+                  function (err, result) {
+                    if (err) {
+                      console.log(err);
+                    } else {
+                      console.log("Result :", result);
+                    }
+                  }
+                );
+              }
+              return {
+                ...request,
+                query: query_fetched,
+              };
+            },
+            isAccessible: canEditDept,
+          },
+        },
+        properties: {
+          sourceOfInfo: { isVisible: false },
+        },
+      },
+    },
+
+        {
+      resource: ProfessorEmeritus,
+      options: {
+        navigation: "People",
+        actions: {
+          edit: {
+            layout: (currentAdmin) => {
+              return Object.keys(ProfessorEmeritus.schema.paths);
+            },
+            after: async (request, context) => {
+              const adminUser = context.session.adminUser;
+              query_fetched = { ...request.query };
+              if (adminUser && adminUser.role === "restricted") {
+                request.record.params.department = adminUser.department;
+              }
+              if (adminUser) {
+                request.record.params.sourceOfInfo = adminUser.email;
+              }
+              return {
+                ...request,
+                query: query_fetched,
+              };
+            },
+            isAccessible: canEditDept,
+          },
+          delete: { isAccessible: isAdmin },
+          list: {
+            before: async (request, context) => {
+              const { currentAdmin } = context;
+              query_fetched = { ...request.query };
+              if (currentAdmin && currentAdmin.role === "restricted") {
+                // to filter by department
+                query_fetched["filters.department"] = currentAdmin.department;
+              }
+              return {
+                ...request,
+                query: query_fetched,
+              };
+            },
+            isAccessible: notAccessibleByClubs,
+          },
+          show: {
+            layout: (currentAdmin) => {
+              return Object.keys(ProfessorEmeritus.schema.paths);
+            },
+            isAccessible: canEditDept,
+          },
+          bulkDelete: { isAccessible: isAdmin },
+          new: {
+            layout: (currentAdmin) => {
+              return Object.keys(ProfessorEmeritus.schema.paths);
+            },
+            after: async (request, context) => {
+              const adminUser = context.session.adminUser;
+              query_fetched = { ...request.query };
+              if (adminUser && adminUser.role === "restricted") {
+                ProfessorEmeritus.update(
+                  { _id: request.record.params._id },
+                  { department: adminUser.department },
+                  function (err, result) {
+                    if (err) {
+                      console.log(err);
+                    } else {
+                      console.log("Result :", result);
+                    }
+                  }
+                );
+              }
+              if (adminUser) {
+                ProfessorEmeritus.update(
                   { _id: request.record.params._id },
                   { sourceOfInfo: adminUser.email },
                   function (err, result) {
