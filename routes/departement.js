@@ -68,6 +68,13 @@ const {
   getByDeptSuperannuatedFaculty,
 } = require("../controllers/superannuatedFaculty");
 const {
+  getByIdProfessorEmeritus,
+  addProfessorEmeritus,
+  updateProfessorEmeritus,
+  deleteProfessorEmeritus,
+  getByDeptProfessorEmeritus,
+} = require("../controllers/professorEmeritus");
+const {
   getAllPlacement,
   getByIdPlacement,
   addPlacement,
@@ -166,6 +173,12 @@ Router.get("/:dept/SuperannuatedFaculty/:id", getByIdSuperannuatedFaculty);
 // Router.post("/:dept/SuperannuatedFaculty", addSuperannuatedFaculty);
 // Router.put("/:dept/SuperannuatedFaculty/:id", updateSuperannuatedFaculty);
 // Router.delete("/:dept/SuperannuatedFaculty/:id", deleteSuperannuatedFaculty);
+
+Router.get("/:dept/ProfessorEmeritus", getByDeptProfessorEmeritus);
+Router.get("/:dept/ProfessorEmeritus/:id", getByIdProfessorEmeritus);
+// Router.post("/:dept/ProfessorEmeritus", addProfessorEmeritus);
+// Router.put("/:dept/ProfessorEmeritus/:id", updateProfessorEmeritus);
+// Router.delete("/:dept/ProfessorEmeritus/:id", deleteProfessorEmeritus);
 
 Router.get("/:dept/Staff", getByDeptStaff);
 // Router.post("/:dept/Staff", addStaff);
