@@ -8,9 +8,7 @@ exports.upload = async (req, res) => {
   try {
     const file = req.file;
     if (!file) {
-      const error = new Error("Please upload a file");
-      error.httpStatusCode = 400;
-      res.send(error);
+      return res.status(400).json({ message: "Please upload a file" });
     }
     
     res.json({
