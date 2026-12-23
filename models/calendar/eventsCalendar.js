@@ -28,7 +28,7 @@ const eventSchema = new mongoose.Schema({
     },
     category: {
         type: String,
-        enum: ['academic', 'club', 'sports', 'placement','STC/FDP', 'Guest Lecture', 'holiday','conference','fest'],
+        enum: ['academic', 'club', 'sports', 'placement','STC/FDP', 'Guest Lecture', 'holiday','conference','Workshop','Bootcamp','Other','fest'],
         required: true
     },
     type: {
