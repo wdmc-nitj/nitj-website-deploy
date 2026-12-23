@@ -212,7 +212,7 @@ fetch(`${baseURL}/latestEvent/get/all`)
             <div
                 class="flex flex-col overflow-hidden rounded-xl bg-light-purple shadow-xl border-t-4 border-b-4 border-accent h-full w-60">
                 <div class="flex h-full w-full flex-col p-2.5">
-                  <img class="h-44 basis-full w-full object-cover rounded-lg" src="${
+                  <img class="h-44 basis-full w-full object-cover rounded-lg" loading="lazy" decoding="async" alt="${String(e.title || "Latest event").replace(/"/g, "&quot;")}" src="${
                     e.image
                   }" />
                   <div class="flex flex-col p-4 basis-full">
@@ -285,7 +285,7 @@ fetch(`${baseURL}/researchHighlights/get/all`)
            <div
                 class="rounded-xl h-full bg-light-purple shadow-xl border-t-4 border-b-4 border-accent w-60">
                 <div class=" h-full w-full flex flex-col p-2.5">
-                  <img class="h-44 basis-3/5 object-cover rounded-lg" src="${
+                  <img class="h-44 basis-3/5 object-cover rounded-lg" loading="lazy" decoding="async" alt="${String(e.title || "Research highlight").replace(/"/g, "&quot;")}" src="${
                     e.image
                   }" />
                   <div class="flex flex-col justify-between p-4 basis-2/5">
@@ -451,9 +451,9 @@ fetch(`${baseURL}/club/get/all`)
       div.innerHTML = `
         <div class="flex w-full flex-col items-stretch justify-start sm:flex-row">
           <div class="w-full sm:w-2/5 bg-cover bg-center bg-no-repeat">
-          <img src ='${
+          <img loading="lazy" decoding="async" src ='${
             e.img
-          }' class="w-full h-full object-cover" alt="Club Image" />
+          }' class="w-full h-full object-cover" alt="${String(e.name || "Club Image").replace(/"/g, "&quot;")}" />
           </div>
           <div class="flex flex-col p-6 w-full sm:w-3/5">
             <div class="flex flex-col items-start justify-start space-y-3">
@@ -526,7 +526,7 @@ function load_more() {
         const imgContainer = document.createElement("div");
         imgContainer.classList.add("box");
         imgContainer.innerHTML = `
-        <img class= "gallery-image" data-index="${key}" src="${img.link}" />
+        <img class= "gallery-image" loading="lazy" decoding="async" alt="${String(img.name || "NITJ campus photo").replace(/"/g, "&quot;")}" data-index="${key}" src="${img.link}" />
         `;
 
         if (y % 4 == 0 && window.innerWidth <= 800) {
@@ -589,7 +589,7 @@ fetch(`${baseURL}/photoGallery/`)
       const imgContainer = document.createElement("div");
       imgContainer.classList.add("box");
       imgContainer.innerHTML = `
-        <img class= "gallery-image" data-index="${key}" src="${img.link}" />
+        <img class= "gallery-image" loading="lazy" decoding="async" alt="${String(img.name || "NITJ campus photo").replace(/"/g, "&quot;")}" data-index="${key}" src="${img.link}" />
         `;
 
       if (y % 4 == 0 && window.innerWidth <= 800) {
