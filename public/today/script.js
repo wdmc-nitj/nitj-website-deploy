@@ -766,6 +766,12 @@ function getTagColor(tagName) {
       return "#5EA304"; // Orange
     case "conference":
       return "#6F6F07"; // Cyan
+    case "Workshop":
+      return "#4ca78b"; // Cyan
+    case "Bootcamp":
+      return "#b872b2"; // Cyan
+    case "Other":
+      return "#bd9f5e"; // Cyan                  
     default:
       return "#FF00FF"; // Magenta
   }
@@ -791,6 +797,12 @@ function getTagbgColor(tagName) {
       return "#9CE04352"; // Orange
     case "conference":
       return "#FFE065C7"; // Cyan
+    case "Workshop":
+      return "#4ca78b"; // Cyan
+    case "Bootcamp":
+      return "#b872b2"; // Cyan
+    case "Other":
+      return "#bd9f5e"; // Cyan        
     default:
       return "#FF00FF57"; // Magenta
   }
